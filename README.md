@@ -4,21 +4,28 @@ Mobile C++ deathmatch game.
 
 ## First map: DM Arena
 
-The first environment layout is described in [`assets/maps/dm_arena.json`](assets/maps/dm_arena.json).
+The map placement manifest is `assets/maps/dm_arena.json`.
 
-- Approximate playable bounds: 640 × 640 world units.
-- Two matching GTA San Andreas hangars (model ID `16771`).
-- Green ground/landscape patches (model ID `6315`).
-- Mixed tree placement around the perimeter (IDs `615`–`617`, `654`–`661`).
-- Rock/cliff hills around the outside (IDs `6312`, `6313`, `6347`, `6398`, `744`–`747`).
-- Central combat area intentionally left mostly open.
+- Playable bounds: 640 × 640 world units.
+- Two matching hangars placed symmetrically near the central combat field.
+- Continuous ground plane configured with a GTA grass texture reference.
+- Mixed trees and groundcover distributed around the perimeter and outer play space.
+- Eight varied rock/cliff formations frame the map.
+- Central combat area remains open for player-versus-player fights.
 
-## Asset catalogue
+## RevolutionX object references
 
-Object IDs and model/texture dictionary names were cross-checked against the [RevolutionX SA:MP Objects catalogue](https://revolutionxserver.de/objects). The catalogue is a reference/index; this repository currently contains the placement manifest, not the binary DFF/TXD model files.
+Object IDs, model names and TXD dictionary names are referenced from the [RevolutionX SA:MP Objects catalogue](https://revolutionxserver.de/objects). The linked “objects using this texture” relation is useful for discovering which models depend on a TXD dictionary.
 
-The map manifest expects the runtime asset pipeline to resolve each model ID to its mesh, texture dictionary and collision data. No C++ renderer/asset-loader source exists in this repository yet, so the JSON is not wired into a running scene at this stage.
+The catalogue page is an index, not a bundle of DFF/TXD binaries. The current commit updates the placement manifest; it does not yet include extracted model or texture files and does not make the scene render by itself.
 
-## Next integration step
+## Runtime integration still required
 
-Implement or connect a map loader that reads `assets/maps/dm_arena.json`, loads the referenced model IDs and TXD dictionaries, applies position/rotation/scale, and creates collision for terrain, hangars and rocks.
+The C++ runtime needs to:
+1. Load the map JSON.
+2. Resolve each GTA model ID to a DFF mesh and TXD texture dictionary.
+3. Load the ground material and vegetation textures.
+4. Apply transform, scale and collision.
+5. Create the ground plane and terrain collision.
+
+The repository currently has no renderer or DFF/TXD asset loader, so this is the map layout stage, not a playable in-game scene yet.
