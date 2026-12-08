@@ -3,7 +3,7 @@
   "map": {
     "id": "dm_arena",
     "name": "DM Arena",
-    "description": "Open countryside deathmatch arena built from GTA San Andreas / SA-MP object model IDs.",
+    "description": "Mobile DM arena layout: continuous grass ground, two hangars, varied tree lines and rocky hills.",
     "units": "GTA world units (meters)",
     "bounds": {
       "minX": -320,
@@ -17,336 +17,36 @@
       "z": 0
     },
     "notes": [
-      "The 16 terrain tiles are scaled to approximately 160 x 160 world units to cover the 640 x 640 arena.",
-      "This is a placement manifest, not a bundled model archive.",
-      "The runtime must resolve each modelId and load its DFF mesh plus TXD texture dictionary.",
-      "Coordinates and rotations are a first-pass layout; verify model pivots and collision bounds in the game renderer."
+      "Ground is a continuous 640 x 640 renderer surface, not 16 repeated cliff meshes.",
+      "Ground material references GTA vegetation texture dictionaries; the runtime must load the actual TXD texture assets.",
+      "Object placements are GTA SA model IDs from the RevolutionX catalogue; DFF/TXD binaries are not included in that catalogue page.",
+      "The map is a placement manifest and needs a DFF/TXD-capable asset loader before it can render."
     ]
   },
   "assetSource": {
     "catalog": "https://revolutionxserver.de/objects",
-    "format": "GTA SA / SA-MP model IDs with DFF/TXD assets supplied separately by the game asset pipeline"
+    "textureReference": "https://revolutionxserver.de/textures",
+    "format": "GTA SA model IDs, DFF meshes and TXD dictionaries; binary assets must be supplied to the runtime asset directory.",
+    "note": "The RevolutionX object page is a catalogue/index; the object-to-texture links identify texture usage and do not themselves embed DFF/TXD binaries."
   },
   "terrain": [
     {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
+      "kind": "ground",
+      "type": "plane",
+      "size": [
+        640,
+        640
+      ],
       "position": [
-        -240,
-        -240,
-        -1
-      ],
-      "rotation": [
         0,
         0,
-        0
+        -0.5
       ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        -80,
-        -240,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        80,
-        -240,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        240,
-        -240,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        -240,
-        -80,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        -80,
-        -80,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        80,
-        -80,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        240,
-        -80,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        -240,
-        80,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        -80,
-        80,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        80,
-        80,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        240,
-        80,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        -240,
-        240,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        -80,
-        240,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        80,
-        240,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
-    },
-    {
-      "modelId": 6315,
-      "model": "BeaLand01_LAw2",
-      "txd": "beacliff_law2",
-      "position": [
-        240,
-        240,
-        -1
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.947,
-        1.111,
-        1
-      ]
+      "material": {
+        "textureDictionary": "gta_proc_grassland",
+        "textureName": "grasspatch"
+      },
+      "collision": true
     }
   ],
   "objects": [
@@ -357,7 +57,7 @@
       "txd": "des_boneyard",
       "position": [
         -62,
-        18,
+        22,
         0
       ],
       "rotation": [
@@ -378,7 +78,7 @@
       "txd": "des_boneyard",
       "position": [
         62,
-        18,
+        22,
         0
       ],
       "rotation": [
@@ -398,145 +98,19 @@
       "model": "veg_tree3",
       "txd": "gta_tree_boak",
       "position": [
-        -270,
-        -255,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        18
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 616,
-      "model": "veg_treea1",
-      "txd": "gta_tree_boak",
-      "position": [
-        -205,
+        -292,
         -270,
         0
       ],
       "rotation": [
         0,
         0,
-        73
-      ],
-      "scale": [
-        1.1,
-        1.1,
-        1.1
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 617,
-      "model": "veg_treeb1",
-      "txd": "gta_tree_boak",
-      "position": [
-        -130,
-        -280,
         0
       ],
-      "rotation": [
-        0,
-        0,
-        132
-      ],
       "scale": [
-        0.9,
-        0.9,
-        0.9
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 654,
-      "model": "pinetree08",
-      "txd": "gta_tree_oldpine",
-      "position": [
-        -30,
-        -285,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        34
-      ],
-      "scale": [
-        1.15,
-        1.15,
-        1.15
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 655,
-      "model": "pinetree06",
-      "txd": "gta_tree_oldpine",
-      "position": [
-        75,
-        -280,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        210
-      ],
-      "scale": [
-        0.95,
-        0.95,
-        0.95
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 656,
-      "model": "pinetree05",
-      "txd": "gta_tree_oldpine",
-      "position": [
-        170,
-        -265,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        98
-      ],
-      "scale": [
-        1.2,
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 657,
-      "model": "pinetree02",
-      "txd": "gta_tree_oldpine",
-      "position": [
-        270,
-        -235,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        42
-      ],
-      "scale": [
-        0.9,
-        0.9,
-        0.9
+        0.86,
+        0.86,
+        0.86
       ]
     },
     {
@@ -545,14 +119,35 @@
       "model": "pinetree04",
       "txd": "gta_tree_oldpine",
       "position": [
-        -285,
-        -130,
+        -235,
+        -292,
         0
       ],
       "rotation": [
         0,
         0,
-        145
+        47
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -170,
+        -285,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        94
       ],
       "scale": [
         1,
@@ -562,65 +157,65 @@
     },
     {
       "kind": "tree",
-      "modelId": 659,
-      "model": "pinetree01",
-      "txd": "gta_tree_oldpine",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
       "position": [
-        285,
-        -115,
+        -95,
+        -300,
         0
       ],
       "rotation": [
         0,
         0,
-        276
+        141
       ],
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.08,
+        1.08,
+        1.08
       ]
     },
     {
       "kind": "tree",
-      "modelId": 660,
-      "model": "pinetree03",
+      "modelId": 658,
+      "model": "pinetree04",
       "txd": "gta_tree_oldpine",
       "position": [
-        -290,
-        5,
+        -15,
+        -292,
         0
       ],
       "rotation": [
         0,
         0,
-        15
+        188
       ],
       "scale": [
-        0.9,
-        0.9,
-        0.9
+        1.16,
+        1.16,
+        1.16
       ]
     },
     {
       "kind": "tree",
-      "modelId": 661,
-      "model": "pinetree07",
+      "modelId": 654,
+      "model": "pinetree08",
       "txd": "gta_tree_oldpine",
       "position": [
-        290,
-        35,
+        75,
+        -295,
         0
       ],
       "rotation": [
         0,
         0,
-        184
+        235
       ],
       "scale": [
-        1.25,
-        1.25,
-        1.25
+        0.86,
+        0.86,
+        0.86
       ]
     },
     {
@@ -629,8 +224,869 @@
       "model": "veg_tree3",
       "txd": "gta_tree_boak",
       "position": [
+        160,
+        -285,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        282
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        240,
         -270,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        329
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        292,
+        -220,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        16
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        -300,
+        -150,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        63
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        300,
+        -130,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        110
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -305,
+        -55,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        157
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        305,
+        35,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        204
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -295,
+        145,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        251
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        295,
         155,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        298
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        -285,
+        235,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        345
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -220,
+        292,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        32
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -145,
+        300,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        79
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        -55,
+        285,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        126
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        45,
+        300,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        173
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        135,
+        285,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        220
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        220,
+        295,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        267
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        285,
+        245,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        314
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -265,
+        -205,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        265,
+        -190,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        48
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -270,
+        195,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        95
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        270,
+        205,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        142
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        -190,
+        250,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        189
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        190,
+        250,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        236
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -110,
+        -250,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        283
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        115,
+        -250,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        330
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -300,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        17
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        300,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        64
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        -250,
+        95,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        111
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        250,
+        -70,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        158
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -80,
+        310,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        205
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 615,
+      "model": "veg_tree3",
+      "txd": "gta_tree_boak",
+      "position": [
+        85,
+        310,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        252
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 658,
+      "model": "pinetree04",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        -320,
+        80,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        299
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "tree",
+      "modelId": 654,
+      "model": "pinetree08",
+      "txd": "gta_tree_oldpine",
+      "position": [
+        320,
+        -40,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        346
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 804,
+      "model": "genVEG_bush10",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        55,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 811,
+      "model": "genVEG_bush16",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -58.25,
+        53.36,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        31
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 813,
+      "model": "genVEG_bush18",
+      "txd": "gta_proc_grassland",
+      "position": [
+        9,
+        -102.61,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        62
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 815,
+      "model": "genVEG_bush19",
+      "txd": "gta_proc_grassland",
+      "position": [
+        77.27,
+        100.79,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        93
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 806,
+      "model": "genVEG_tallgrass",
+      "txd": "gta_proc_rushes",
+      "position": [
+        -148.69,
+        -26.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        124
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 857,
+      "model": "procweegrs",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        147.66,
+        -93.93,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        155
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 804,
+      "model": "genVEG_bush10",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        -14.28,
+        53.11,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        186
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 811,
+      "model": "genVEG_bush16",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -36.41,
+        -70.11,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        217
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 813,
+      "model": "genVEG_bush18",
+      "txd": "gta_proc_grassland",
+      "position": [
+        96.75,
+        35.33,
         0
       ],
       "rotation": [
@@ -645,13 +1101,517 @@
       ]
     },
     {
-      "kind": "tree",
-      "modelId": 616,
-      "model": "veg_treea1",
-      "txd": "gta_tree_boak",
+      "kind": "groundcover",
+      "modelId": 815,
+      "model": "genVEG_bush19",
+      "txd": "gta_proc_grassland",
       "position": [
-        -205,
-        275,
+        -117.39,
+        48.46,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        279
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 806,
+      "model": "genVEG_tallgrass",
+      "txd": "gta_proc_rushes",
+      "position": [
+        64,
+        -136.77,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        310
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 857,
+      "model": "procweegrs",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        52.37,
+        166.98,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        341
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 804,
+      "model": "genVEG_bush10",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        -47.59,
+        -27.58,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        12
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 811,
+      "model": "genVEG_bush16",
+      "txd": "gta_proc_grassland",
+      "position": [
+        77.16,
+        -16.96,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        43
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 813,
+      "model": "genVEG_bush18",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -59.24,
+        84.26,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        74
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 815,
+      "model": "genVEG_bush19",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -16.32,
+        -125.95,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        105
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 806,
+      "model": "genVEG_tallgrass",
+      "txd": "gta_proc_rushes",
+      "position": [
+        115.46,
+        97.31,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        136
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 857,
+      "model": "procweegrs",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        -174.85,
+        7.23,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        167
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 804,
+      "model": "genVEG_bush10",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        38.99,
+        -38.8,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        198
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 811,
+      "model": "genVEG_bush16",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -3.65,
+        78.92,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        229
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 813,
+      "model": "genVEG_bush18",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -65.99,
+        -79.08,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        260
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 815,
+      "model": "genVEG_bush19",
+      "txd": "gta_proc_grassland",
+      "position": [
+        125.87,
+        16.94,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        291
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 806,
+      "model": "genVEG_tallgrass",
+      "txd": "gta_proc_rushes",
+      "position": [
+        -123.95,
+        86.24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        322
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 857,
+      "model": "procweegrs",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        38.41,
+        -170.73,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        353
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 804,
+      "model": "genVEG_bush10",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        27.34,
+        47.72,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        24
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 811,
+      "model": "genVEG_bush16",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -75.26,
+        -24.01,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        55
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 813,
+      "model": "genVEG_bush18",
+      "txd": "gta_proc_grassland",
+      "position": [
+        93.5,
+        -43.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        86
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 815,
+      "model": "genVEG_bush19",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -49.03,
+        117.15,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        117
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 806,
+      "model": "genVEG_tallgrass",
+      "txd": "gta_proc_rushes",
+      "position": [
+        -51.11,
+        -142.09,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        148
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 857,
+      "model": "procweegrs",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        154.91,
+        81.42,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        179
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 804,
+      "model": "genVEG_bush10",
+      "txd": "gta_proc_grasslanda",
+      "position": [
+        -53.18,
+        14.02,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        210
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 811,
+      "model": "genVEG_bush16",
+      "txd": "gta_proc_grassland",
+      "position": [
+        42.73,
+        -66.45,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        241
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 813,
+      "model": "genVEG_bush18",
+      "txd": "gta_proc_grassland",
+      "position": [
+        17.45,
+        101.51,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        272
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "kind": "groundcover",
+      "modelId": 815,
+      "model": "genVEG_bush19",
+      "txd": "gta_proc_grassland",
+      "position": [
+        -100.41,
+        -77.76,
         0
       ],
       "rotation": [
@@ -660,114 +1620,51 @@
         303
       ],
       "scale": [
-        0.95,
-        0.95,
-        0.95
+        0.8,
+        0.8,
+        0.8
       ]
     },
     {
-      "kind": "tree",
-      "modelId": 617,
-      "model": "veg_treeb1",
-      "txd": "gta_tree_boak",
+      "kind": "groundcover",
+      "modelId": 806,
+      "model": "genVEG_tallgrass",
+      "txd": "gta_proc_rushes",
       "position": [
-        -115,
-        285,
+        150.48,
+        -12.47,
         0
       ],
       "rotation": [
         0,
         0,
-        165
+        334
       ],
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1,
+        1,
+        1
       ]
     },
     {
-      "kind": "tree",
-      "modelId": 654,
-      "model": "pinetree08",
-      "txd": "gta_tree_oldpine",
+      "kind": "groundcover",
+      "modelId": 857,
+      "model": "procweegrs",
+      "txd": "gta_proc_grasslanda",
       "position": [
-        -15,
-        285,
+        -118.84,
+        128.46,
         0
       ],
       "rotation": [
         0,
         0,
-        8
+        5
       ],
       "scale": [
-        0.9,
-        0.9,
-        0.9
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 655,
-      "model": "pinetree06",
-      "txd": "gta_tree_oldpine",
-      "position": [
-        85,
-        280,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        144
-      ],
-      "scale": [
-        1.2,
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 656,
-      "model": "pinetree05",
-      "txd": "gta_tree_oldpine",
-      "position": [
-        180,
-        265,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        255
-      ],
-      "scale": [
-        0.95,
-        0.95,
-        0.95
-      ]
-    },
-    {
-      "kind": "tree",
-      "modelId": 657,
-      "model": "pinetree02",
-      "txd": "gta_tree_oldpine",
-      "position": [
-        270,
-        235,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        90
-      ],
-      "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.15,
+        1.15,
+        1.15
       ]
     },
     {
@@ -776,8 +1673,8 @@
       "model": "BeaCliff03_LAw2",
       "txd": "beacliff_law2",
       "position": [
-        -245,
-        -190,
+        -255,
+        -225,
         -4
       ],
       "rotation": [
@@ -797,8 +1694,8 @@
       "model": "BeaCliff01_LAw2",
       "txd": "beacliff_law2",
       "position": [
-        235,
-        -185,
+        250,
+        -215,
         -5
       ],
       "rotation": [
@@ -818,8 +1715,8 @@
       "model": "BeaCliff04_LAw2",
       "txd": "beacliff_law2",
       "position": [
-        -245,
-        175,
+        -250,
+        220,
         -3
       ],
       "rotation": [
@@ -839,8 +1736,8 @@
       "model": "BeaCliff06_LAw2",
       "txd": "beacliff_law2",
       "position": [
-        245,
-        180,
+        255,
+        220,
         -2
       ],
       "rotation": [
@@ -861,7 +1758,7 @@
       "txd": "gtarock_deserts",
       "position": [
         -180,
-        -205,
+        -255,
         0
       ],
       "rotation": [
@@ -881,8 +1778,8 @@
       "model": "sm_scrub_rock5",
       "txd": "gtarock_deserts",
       "position": [
-        180,
-        -210,
+        175,
+        -250,
         0
       ],
       "rotation": [
@@ -903,7 +1800,7 @@
       "txd": "gtarock_deserts",
       "position": [
         -185,
-        210,
+        255,
         0
       ],
       "rotation": [
@@ -924,7 +1821,7 @@
       "txd": "gtarock_deserts",
       "position": [
         185,
-        205,
+        250,
         0
       ],
       "rotation": [
@@ -946,6 +1843,6 @@
       0
     ],
     "radius": 145,
-    "description": "Keep the central combat area clear; hangars are the two main cover structures."
+    "description": "Clear central combat field; two hangars provide cover, trees and hills frame the perimeter."
   }
 }
