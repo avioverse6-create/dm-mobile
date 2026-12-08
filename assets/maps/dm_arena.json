@@ -43,8 +43,9 @@
         -0.5
       ],
       "material": {
-        "textureDictionary": "gta_proc_grassland",
-        "textureName": "grasspatch"
+        "textureDictionary": "gta_proc_grasslanda",
+        "textureName": null,
+        "textureLookup": "Choose a grass texture from this TXD in the RevolutionX texture catalogue."
       },
       "collision": true
     }
