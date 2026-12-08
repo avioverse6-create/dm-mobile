@@ -1,0 +1,19 @@
+# Low-poly hill prototype; scaled per placement in map manifest
+mtllib dm_arena.mtl
+o hill
+usemtl earth
+v 0 0 0
+v -12 -9 0
+v 12 -9 0
+v 14 8 0
+v -14 8 0
+v 0 -2 8
+v 1 3 13
+f 2 3 6
+f 3 4 6
+f 4 5 7
+f 5 2 7
+f 2 6 7
+f 3 7 6
+f 4 7 6
+f 5 7 6
